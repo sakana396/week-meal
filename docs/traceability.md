@@ -203,3 +203,4 @@
 |---|---|---|---|---|---|
 | NFR-09 | #188 | DES-DEV-05 | TC-NFR-09-01 | vite.config.ts, docs/04_test/coverage-check-it10-188.md | 検査済み。core 実装 13 ファイルに対象漏れ・対象外ファイルの混入なし。命令網羅率 97.47%（733 / 752）、80% 閾値を満たし、コマンドは終了コード 0 |
 | QA-02 | #188 | DES-DEV-05 | TC-NFR-09-01 | vite.config.ts, .github/workflows/ci.yml, docs/04_test/coverage-check-it10-188.md | ローカルの Vitest 網羅率検査で閾値と終了結果を照合済み。CI の実行結果は未確認 |
+| FR-RCP-04、QA-09 | #189 | DES-RCP-12 | TC-FR-RCP-04-05〜07 | src/data/receiptAliases.ts, src/data/integrity.test.ts, src/core/receipt.test.ts, e2e/receipt.spec.ts, docs/04_test/receipt-alias-candidates-it10-189.md | 実装済み。登録可能な表示名 188 件を起点に採否を記録し、採用キーの参照先・正規化・直接一致・未一致を単体テストで確認。E2E 未実行、全行の本人査閲は未実施 |

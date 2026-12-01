@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import aliasAuditText from "../../docs/04_test/receipt-alias-candidates-it10-189.md?raw";
 import selection from "../../scripts/food-selection.json";
 import {
   groupFoods,
@@ -25,6 +26,77 @@ import { receiptAliases } from "./receiptAliases";
 const foods = foodsJson as FoodItem[];
 const foodIds = new Set(foods.map((food) => food.id));
 const groupNames = new Set(groupFoods(foods).map((group) => group.name));
+const registrableNames = groupFoods(foods.filter(isRegistrable)).map((group) =>
+  group.name.normalize("NFKC"),
+);
+
+describe("言い換え候補の整合性（DES-RCP-12）", () => {
+  const audit = aliasAuditText.normalize("NFKC");
+  const reviewRows = audit
+    .split("## 表示名別の検討照合(188 件)")[1]
+    ?.split("## 候補の採否")[0]
+    .split("\n")
+    .filter((line) => line.startsWith("| ") && !line.startsWith("| ---"))
+    .slice(1)
+    .map((line) =>
+      line
+        .split("|")
+        .slice(1, -1)
+        .map((cell) => cell.trim()),
+    );
+
+  it.each(registrableNames)(
+    "TC-FR-RCP-04-05 登録名 %s の各種類の検討欄がある",
+    (name) => {
+      const rows = reviewRows?.filter((row) => row[0] === name);
+      expect(rows).toHaveLength(1);
+      expect(rows?.[0]).toHaveLength(4);
+      expect(rows?.[0]?.slice(1).every(Boolean)).toBe(true);
+    },
+  );
+
+  it("TC-FR-RCP-04-05 表示名別の検討欄は登録可能名だけを一度ずつ載せる", () => {
+    expect(reviewRows).toHaveLength(registrableNames.length);
+    expect(reviewRows?.map((row) => row[0]).sort()).toEqual(
+      [...registrableNames].sort(),
+    );
+  });
+
+  it.each(Object.entries(receiptAliases))(
+    "TC-FR-RCP-04-05 採用キー %s の根拠と参照先を記録した",
+    (alias, name) => {
+      const row = audit
+        .split("\n")
+        .find((line) => line.includes(`| ${alias} | ${name} |`));
+      expect(row, alias).toContain("| 採用。");
+      expect(row?.split("|").at(-2)?.trim(), alias).toBeTruthy();
+    },
+  );
+
+  it("TC-FR-RCP-04-05 採用行は表のキーと同数である", () => {
+    expect(
+      audit.split("\n").filter((line) => line.includes("| 採用。")).length,
+    ).toBe(Object.keys(receiptAliases).length);
+  });
+
+  it("TC-FR-RCP-04-06 全キーの正規化と参照先に衝突がない", () => {
+    const normalizedNames = new Set(
+      registrableNames.map((name) => normalizeSearchText(name)),
+    );
+    const normalizedAliases = new Map<string, string>();
+    const nfkcAliases = new Set<string>();
+    for (const [alias, target] of Object.entries(receiptAliases)) {
+      const nfkc = alias.normalize("NFKC");
+      const key = normalizeSearchText(nfkc);
+      expect(nfkcAliases.has(nfkc), alias).toBe(false);
+      expect(normalizedAliases.has(key), alias).toBe(false);
+      expect(normalizedNames.has(key), alias).toBe(false);
+      expect(registrableNames).toContain(target);
+      normalizedAliases.set(key, target);
+      nfkcAliases.add(nfkc);
+    }
+  });
+});
 
 describe("食品データの整合性（DES-FDB-04）", () => {
   it("TC-FR-RCP-04-02 言い換え表は登録名を指し、重複・同名の値・肉の部位名がない", () => {
