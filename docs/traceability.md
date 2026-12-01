@@ -203,4 +203,4 @@
 |---|---|---|---|---|---|
 | NFR-09 | #188 | DES-DEV-05 | TC-NFR-09-01 | vite.config.ts, docs/04_test/coverage-check-it10-188.md | 検査済み。core 実装 13 ファイルに対象漏れ・対象外ファイルの混入なし。命令網羅率 97.47%（733 / 752）、80% 閾値を満たし、コマンドは終了コード 0 |
 | QA-02 | #188 | DES-DEV-05 | TC-NFR-09-01 | vite.config.ts, .github/workflows/ci.yml, docs/04_test/coverage-check-it10-188.md | ローカルの Vitest 網羅率検査で閾値と終了結果を照合済み。CI の実行結果は未確認 |
-| FR-UI-03、IF-03・05、NFR-06 | #187 | DES-UI-54 | TC-FR-UI-03-01・02、TC-NFR-06-06 | e2e/offscreen-check.spec.ts, docs/04_test/offscreen-check-it10-187.md | 自動検査を実装済み。2026-12-01 16:23 JST にメインが未コミット版 `4f95c45` で実行し、mobile・desktop の 6 件成功。停止位置 5 箇所の 2 回の値は一致、`window.find()` は `selectedRowId: offscreen-99`・`inTarget: true`、ARIA の比較と axe の重大違反 0 件を記録。実際の検索バー・読み上げ・知覚上の跳ねは未確認 |
+| FR-UI-03、IF-03・05、NFR-06 | #187 | DES-UI-54 | TC-FR-UI-03-01・02、TC-NFR-06-06 | e2e/offscreen-check.spec.ts, docs/04_test/offscreen-check-it10-187.md | 自動検査を実装済み。前回は 2026-12-01 16:23 JST にメインが基点 `4f95c45` に未コミット変更のある版で実行し、mobile・desktop の 6 件成功。ただし REV-097 で不足した検査条件が判明し、今回修正した。修正後の E2E も 6 件成功（メインが実行）。実際の検索バー・読み上げ・知覚上の跳ねは未確認 |

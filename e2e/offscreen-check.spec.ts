@@ -92,6 +92,7 @@ test("TC-FR-UI-03-01 100 行を往復して停止位置と画面を記録する"
 }, testInfo) => {
   await loadSample(page);
   const observations: object[] = [];
+  const stops: Awaited<ReturnType<typeof scrollState>>[] = [];
   const report = { ...evidence(page, browser.version()), observations };
   try {
     for (const [index, rowIndex] of [0, 49, 99, 49, 0].entries()) {
@@ -116,9 +117,18 @@ test("TC-FR-UI-03-01 100 行を往復して停止位置と画面を記録する"
       expect(first.horizontalOverflow).toBe(false);
       expect(second.horizontalOverflow).toBe(false);
       expect(second.visibleRows).toEqual(first.visibleRows);
+      expect(second.scrollHeight).toBe(first.scrollHeight);
       expect(Math.abs(second.scrollTop - first.scrollTop)).toBeLessThanOrEqual(
         2,
       );
+      if (stops.length > 0)
+        expect(first.scrollHeight).toBe(stops[0].scrollHeight);
+      if (index >= 3) {
+        const outbound = stops[index === 3 ? 1 : 0];
+        expect(first.scrollTop).toBe(outbound.scrollTop);
+        expect(first.visibleRows).toEqual(outbound.visibleRows);
+      }
+      stops.push(first);
       const visibleButtons = page.locator(
         first.visibleRows
           .map((id) => `[data-entry-id="${id}"] button`)
@@ -159,18 +169,23 @@ test("TC-FR-UI-03-02 画面外行の一意名を window.find で探す", async (
         });
       const finder = (window as Window & { find?: (text: string) => boolean })
         .find;
-      if (!row || typeof finder !== "function")
+      const selection =
+        typeof window.getSelection === "function"
+          ? window.getSelection()
+          : null;
+      if (!row) throw new Error("検索対象の 100 行目がない");
+      if (typeof finder !== "function" || !selection)
         return { available: false, before, beforeSkipped };
-      getSelection()?.removeAllRanges();
+      selection.removeAllRanges();
       const found = finder.call(window, name);
-      const selection = getSelection();
-      const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+      const range = selection.rangeCount ? selection.getRangeAt(0) : null;
       const selectedRow =
         range?.startContainer.parentElement?.closest(".item-row");
       return {
-        available: !!selection && !!range,
+        available: true,
         found,
-        selectedText: selection?.toString() ?? null,
+        rangeCount: selection.rangeCount,
+        selectedText: selection.toString(),
         selectedRowId: selectedRow?.getAttribute("data-entry-id") ?? null,
         inTarget:
           !!range &&
@@ -185,10 +200,11 @@ test("TC-FR-UI-03-02 画面外行の一意名を window.find で探す", async (
     report.result = result;
     if (!result.available) {
       report.conclusion =
-        "代替検査も未確認: window.find または選択範囲を取得できない";
-      test.skip(true, "window.find または選択範囲を取得できない");
+        "代替検査も未確認: window.find または getSelection を利用できない";
+      test.skip(true, "window.find または getSelection を利用できない");
     }
     expect(result.found).toBe(true);
+    expect(result.rangeCount).toBeGreaterThan(0);
     expect(result.beforeSkipped).toBe(true);
     expect(result.selectedText).toBe(targetName);
     expect(result.selectedRowId).toBe("offscreen-99");
@@ -214,6 +230,8 @@ test("TC-NFR-06-06 画面内外と同名行の情報・開閉・axe を調べる
       ["offscreen-99", targetName],
     ] as const) {
       const row = page.locator(`[data-entry-id="${id}"]`);
+      if (id === "offscreen-0" || id === "offscreen-50")
+        await row.scrollIntoViewIfNeeded();
       const label = await row
         .locator("button.item-name")
         .getAttribute("aria-label");
@@ -246,14 +264,25 @@ test("TC-NFR-06-06 画面内外と同名行の情報・開閉・axe を調べる
       };
       observations.push({ phase: "開く前", ...before });
       expect(before.snapshot).toContain(name);
-      if (id === "offscreen-99") expect(before.skipped).toBe(true);
+      if (id === "offscreen-49" || id === "offscreen-99") {
+        expect(before.inViewport).toBe(false);
+        expect(before.skipped).toBe(true);
+      } else {
+        expect(before.inViewport).toBe(true);
+        expect(before.skipped).toBe(false);
+      }
+      if (id === "offscreen-99") {
+        expect(before.snapshot).toContain(`- button "${name}の詳細を開く"`);
+        expect(before.snapshot).toContain(`- strong: ${name}`);
+        expect(before.snapshot).toContain("- text: 100 g");
+      }
       expect(before.toggleCount).toBe(1);
       expect(before.increaseCount).toBe(id === "offscreen-99" ? 0 : 1);
       await row.scrollIntoViewIfNeeded();
       await expect(row).toBeInViewport();
       const afterScroll = await row.ariaSnapshot();
       observations.push({ phase: "スクロール後", id, snapshot: afterScroll });
-      expect(afterScroll).toContain(name);
+      expect(afterScroll).toBe(before.snapshot);
       await toggle.click();
       const close = row.getByRole("button", {
         name: `${name}の詳細を閉じる`,
@@ -268,7 +297,10 @@ test("TC-NFR-06-06 画面内外と同名行の情報・開閉・axe を調べる
       ).toHaveCount(1);
       const expanded = await row.ariaSnapshot();
       observations.push({ phase: "詳細を開いた後", id, snapshot: expanded });
+      expect(expanded).toContain(`- button "${name}の詳細を閉じる" [expanded]`);
       expect(expanded).toContain(`${name}を削除`);
+      if (id === "offscreen-99")
+        expect(expanded).toContain(`- textbox "${name}の重さ": "100"`);
       const axe = await new AxeBuilder({ page }).analyze();
       const severe = axe.violations.filter(
         ({ impact }) => impact === "critical" || impact === "serious",
@@ -279,7 +311,7 @@ test("TC-NFR-06-06 画面内外と同名行の情報・開閉・axe を調べる
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
       const collapsed = await row.ariaSnapshot();
       observations.push({ phase: "詳細を閉じた後", id, snapshot: collapsed });
-      expect(collapsed).toContain(`${name}の詳細を開く`);
+      expect(collapsed).toBe(before.snapshot);
     }
     const axe = await new AxeBuilder({ page }).analyze();
     const severe = axe.violations.filter(
