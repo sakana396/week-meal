@@ -230,8 +230,28 @@ test("TC-NFR-06-06 画面内外と同名行の情報・開閉・axe を調べる
       ["offscreen-99", targetName],
     ] as const) {
       const row = page.locator(`[data-entry-id="${id}"]`);
-      if (id === "offscreen-0" || id === "offscreen-50")
+      if (id === "offscreen-0" || id === "offscreen-50") {
         await row.scrollIntoViewIfNeeded();
+        // content-visibility の描画の更新を待つ（CI で描画省略の判定が先に走ったため）。
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve()),
+              ),
+            ),
+        );
+        await expect
+          .poll(() =>
+            row.evaluate(
+              (element) =>
+                element.firstElementChild?.checkVisibility({
+                  contentVisibilityAuto: true,
+                }) ?? false,
+            ),
+          )
+          .toBe(true);
+      }
       const label = await row
         .locator("button.item-name")
         .getAttribute("aria-label");
