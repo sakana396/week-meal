@@ -58,10 +58,11 @@
 | 試験 | テスト仕様書（反復 7） | [04_test/test-spec-it07.md](04_test/test-spec-it07.md) | v0.3（実地検証を実施。再調査は本人の買い物での再計算が未実施のまま終了） |
 | 試験 | テスト仕様書（反復 8） | [04_test/test-spec-it08.md](04_test/test-spec-it08.md) | v0.6 骨組み |
 | 試験 | テスト仕様書（反復 9） | [04_test/test-spec-it09.md](04_test/test-spec-it09.md) | v0.6（#177 の計測を反映） |
-| 試験 | テスト仕様書（反復 10） | [04_test/test-spec-it10.md](04_test/test-spec-it10.md) | v0.4（#187〜#190 を反映） |
+| 試験 | テスト仕様書（反復 10） | [04_test/test-spec-it10.md](04_test/test-spec-it10.md) | v0.5（#187〜#191 を反映） |
 | 試験 | IT10 core 網羅率の検査記録（#188） | [04_test/coverage-check-it10-188.md](04_test/coverage-check-it10-188.md) | 検査済み（TC-NFR-09-01） |
 | 試験 | IT10 画面外の行の自動検査記録（#187） | [04_test/offscreen-check-it10-187.md](04_test/offscreen-check-it10-187.md) | REV-097 対応後の E2E 6 件成功。実際の検索バー・読み上げ・知覚上の跳ねは未確認 |
 | 試験 | IT10 日付変更の性能計測記録 | [04_test/performance-measurement-it10.md](04_test/performance-measurement-it10.md) | 記録（#190。3 組とも 100 ms 以下、アプリの変更なし） |
+| 試験 | IT10 main マージ後の CI・配信の照合記録（#191） | [04_test/ci-check-it10-191.md](04_test/ci-check-it10-191.md) | 照合済み（TC-QA-01-04） |
 | 試験 | IT08 行の高さ・性能の計測記録 | [04_test/performance-measurement-it08.md](04_test/performance-measurement-it08.md) | 記録（日付の変更の NFR-03 超過は E-153 で記録だけ残す） |
 | 試験 | IT06 行の高さ・画面外の行・性能の計測記録 | [04_test/performance-measurement-it06.md](04_test/performance-measurement-it06.md) | 記録中 |
 | 試験 | 日付変更の性能計測（反復 5） | [04_test/performance-measurement-it05.md](04_test/performance-measurement-it05.md) | 記録中 |
