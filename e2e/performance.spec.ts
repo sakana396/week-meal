@@ -568,6 +568,12 @@ for (const size of [3, 30, 100]) {
         };
         try {
           for (const operation of shoppingOperations) {
+            // 環境変数 PERF_OPERATIONS（カンマ区切り）で操作を絞れる（既定は全操作）。
+            if (
+              process.env.PERF_OPERATIONS &&
+              !process.env.PERF_OPERATIONS.split(",").includes(operation)
+            )
+              continue;
             const values: number[] = [];
             const calculationValues: number[] = [];
             const reflectionValues: number[] = [];
