@@ -8,8 +8,8 @@
 | 企画 | 企画書 | [01_concept/concept.md](01_concept/concept.md) | ドラフト |
 | 設計 | データ設計 | [data-design.md](data-design.md) | 現行 |
 | 参考 | スーパーの売場分類の参考資料 | [references/supermarket-shelves.md](references/supermarket-shelves.md) | 現行 |
-| 要求 | 要求仕様書 (SRS) | [02_requirements/srs.md](02_requirements/srs.md) | v0.12（IT10 の変更文は本人未確認。E-164） |
-| 計画 | プロジェクト計画書 | [00_plan/project-plan.md](00_plan/project-plan.md) | v0.16（IT10 と M11 を追加。文は本人未確認） |
+| 要求 | 要求仕様書 (SRS) | [02_requirements/srs.md](02_requirements/srs.md) | v0.12（IT10 の NFR-03 の変更文は本人が読まずに承認。E-168） |
+| 計画 | プロジェクト計画書 | [00_plan/project-plan.md](00_plan/project-plan.md) | v0.17（M11 完了。書き起こした文は本人が読まずに承認。E-168） |
 | 計画 | 反復の進め方（エージェント向けの手順、PLAN-002） | [00_plan/iteration-workflow.md](00_plan/iteration-workflow.md) | v0.1 |
 | 反復 | 反復 1 振り返り | [iterations/it01/retrospective.md](iterations/it01/retrospective.md) | 1.0 確定 |
 | 反復 | 反復 2 振り返り | [iterations/it02/retrospective.md](iterations/it02/retrospective.md) | 0.2 案（本人の記入待ち） |
@@ -35,7 +35,8 @@
 | 反復 | 反復 7 振り返り | [iterations/it07/retrospective.md](iterations/it07/retrospective.md) | v0.1（E-131〜E-142 を反映。M8 完了） |
 | 反復 | 反復 8（貼り付けと食材一覧の改善）計画書 | [iterations/it08/plan.md](iterations/it08/plan.md) | v0.1（IT08 完了。E-154） |
 | 反復 | 反復 9（性能の再計測と食材行・貼り付けの仕上げ）計画書 | [iterations/it09/plan.md](iterations/it09/plan.md) | v0.1（IT09 完了、書き起こした文は本人が読まずに承認。E-160） |
-| 反復 | 反復 10（技術的な未確認の解消と日付変更・言い換えの改善）計画書 | [iterations/it10/plan.md](iterations/it10/plan.md) | v0.1 下書き（範囲は E-162〜E-165。書き起こした文は本人未確認） |
+| 反復 | 反復 10（技術的な未確認の解消と日付変更・言い換えの改善）計画書 | [iterations/it10/plan.md](iterations/it10/plan.md) | v0.2（IT10 完了。書き起こした文は本人が読まずに承認。E-168） |
+| 反復 | 反復 10 振り返り | [iterations/it10/retrospective.md](iterations/it10/retrospective.md) | v0.1 下書き（E-166〜E-168 を反映。M11 完了） |
 | 反復 | 反復 9 振り返り | [iterations/it09/retrospective.md](iterations/it09/retrospective.md) | v0.1（E-155〜E-160 を反映。M10 完了） |
 | 反復 | 反復 8 振り返り | [iterations/it08/retrospective.md](iterations/it08/retrospective.md) | v0.1（E-150〜E-154 を反映。M9 完了） |
 | 設計 | 設計書（反復 2）: 状態・保存・画面・E2E | [03_design/design-it02.md](03_design/design-it02.md) | v0.1 採用 |
@@ -61,7 +62,7 @@
 | 試験 | テスト仕様書（反復 10） | [04_test/test-spec-it10.md](04_test/test-spec-it10.md) | v0.5（#187〜#191 を反映） |
 | 試験 | IT10 core 網羅率の検査記録（#188） | [04_test/coverage-check-it10-188.md](04_test/coverage-check-it10-188.md) | 検査済み（TC-NFR-09-01） |
 | 試験 | IT10 画面外の行の自動検査記録（#187） | [04_test/offscreen-check-it10-187.md](04_test/offscreen-check-it10-187.md) | REV-097 対応後の E2E 6 件成功。実際の検索バー・読み上げ・知覚上の跳ねは未確認 |
-| 試験 | IT10 言い換えの表の候補の採否記録（#189） | [04_test/receipt-alias-candidates-it10-189.md](04_test/receipt-alias-candidates-it10-189.md) | 記録（全行の本人の査閲は未実施。振り返りで行う。E-165） |
+| 試験 | IT10 言い換えの表の候補の採否記録（#189） | [04_test/receipt-alias-candidates-it10-189.md](04_test/receipt-alias-candidates-it10-189.md) | 記録（全 166 行は本人が「このままでよい」と回答。E-166。査閲結果は IT10-RETRO） |
 | 試験 | IT10 日付変更の性能計測記録 | [04_test/performance-measurement-it10.md](04_test/performance-measurement-it10.md) | 記録（#190。3 組とも 100 ms 以下、アプリの変更なし） |
 | 試験 | IT10 main マージ後の CI・配信の照合記録（#191） | [04_test/ci-check-it10-191.md](04_test/ci-check-it10-191.md) | 照合済み（TC-QA-01-04） |
 | 試験 | IT08 行の高さ・性能の計測記録 | [04_test/performance-measurement-it08.md](04_test/performance-measurement-it08.md) | 記録（日付の変更の NFR-03 超過は E-153 で記録だけ残す） |
