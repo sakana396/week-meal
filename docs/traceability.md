@@ -196,3 +196,4 @@
 | FR-RCP-05 | #175 | DES-RCP-11 | TC-FR-RCP-05-04〜06 | src/core/receipt.ts, src/core/receipt.test.ts, e2e/receipt.spec.ts | 実装済み |
 | FR-UI-03・10、IF-03・05、NFR-02 | #176 | DES-UI-53 | TC-FR-UI-10-02〜05 | src/ui/itemNames.ts, src/ui/itemNames.test.ts, src/ui/components/ItemRow.tsx, src/ui/App.css, src/ui/screens/HomeScreen.tsx, src/ui/screens/HistoryDetailScreen.tsx, e2e/compact-row.spec.ts | 実装済み |
 | NFR-03 | #177 | DES-PER-08 | TC-NFR-03-08 | e2e/performance.spec.ts, docs/04_test/performance-measurement-it09.md | 計測済み。各操作 5 回 × 3 組の最大はすべて 100 ms 以下。全生値と条件は計測記録を参照 |
+| FR-UI-03、IF-03・05、NFR-06 | #187 | DES-UI-54 | TC-FR-UI-03-01・02、TC-NFR-06-06 | e2e/offscreen-check.spec.ts, docs/04_test/offscreen-check-it10-187.md | 自動検査を実装済み。2026-12-01 16:23 JST にメインが未コミット版 `4f95c45` で実行し、mobile・desktop の 6 件成功。停止位置 5 箇所の 2 回の値は一致、`window.find()` は `selectedRowId: offscreen-99`・`inTarget: true`、ARIA の比較と axe の重大違反 0 件を記録。実際の検索バー・読み上げ・知覚上の跳ねは未確認 |
