@@ -32,13 +32,35 @@ const registrableNames = groupFoods(foods.filter(isRegistrable)).map((group) =>
 
 describe("言い換え候補の整合性（DES-RCP-12）", () => {
   const audit = aliasAuditText.normalize("NFKC");
+  const reviewRows = audit
+    .split("## 表示名別の検討照合(188 件)")[1]
+    ?.split("## 候補の採否")[0]
+    .split("\n")
+    .filter((line) => line.startsWith("| ") && !line.startsWith("| ---"))
+    .slice(1)
+    .map((line) =>
+      line
+        .split("|")
+        .slice(1, -1)
+        .map((cell) => cell.trim()),
+    );
 
   it.each(registrableNames)(
-    "TC-FR-RCP-04-05 登録名 %s が候補調査の起点にある",
+    "TC-FR-RCP-04-05 登録名 %s の各種類の検討欄がある",
     (name) => {
-      expect(audit).toContain(`| ${name} |`);
+      const rows = reviewRows?.filter((row) => row[0] === name);
+      expect(rows).toHaveLength(1);
+      expect(rows?.[0]).toHaveLength(4);
+      expect(rows?.[0]?.slice(1).every(Boolean)).toBe(true);
     },
   );
+
+  it("TC-FR-RCP-04-05 表示名別の検討欄は登録可能名だけを一度ずつ載せる", () => {
+    expect(reviewRows).toHaveLength(registrableNames.length);
+    expect(reviewRows?.map((row) => row[0]).sort()).toEqual(
+      [...registrableNames].sort(),
+    );
+  });
 
   it.each(Object.entries(receiptAliases))(
     "TC-FR-RCP-04-05 採用キー %s の根拠と参照先を記録した",
