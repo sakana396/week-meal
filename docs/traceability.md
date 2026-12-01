@@ -197,3 +197,10 @@
 | FR-RCP-05 | #175 | DES-RCP-11 | TC-FR-RCP-05-04〜06 | src/core/receipt.ts, src/core/receipt.test.ts, e2e/receipt.spec.ts | 実装済み |
 | FR-UI-03・10、IF-03・05、NFR-02 | #176 | DES-UI-53 | TC-FR-UI-10-02〜05 | src/ui/itemNames.ts, src/ui/itemNames.test.ts, src/ui/components/ItemRow.tsx, src/ui/App.css, src/ui/screens/HomeScreen.tsx, src/ui/screens/HistoryDetailScreen.tsx, e2e/compact-row.spec.ts | 実装済み |
 | NFR-03 | #177 | DES-PER-08 | TC-NFR-03-08 | e2e/performance.spec.ts, docs/04_test/performance-measurement-it09.md | 計測済み。各操作 5 回 × 3 組の最大はすべて 100 ms 以下。全生値と条件は計測記録を参照 |
+
+## 反復 10（IT10）
+
+| 要求 | Issue | 設計 | テストケース | 実装 | 状態 |
+|---|---|---|---|---|---|
+| NFR-09 | #188 | DES-DEV-05 | TC-NFR-09-01 | vite.config.ts, docs/04_test/coverage-check-it10-188.md | 検査済み。core 実装 13 ファイルに対象漏れ・対象外ファイルの混入なし。命令網羅率 97.47%（733 / 752）、80% 閾値を満たし、コマンドは終了コード 0 |
+| QA-02 | #188 | DES-DEV-05 | TC-NFR-09-01 | vite.config.ts, .github/workflows/ci.yml, docs/04_test/coverage-check-it10-188.md | ローカルの Vitest 網羅率検査で閾値と終了結果を照合済み。CI の実行結果は未確認 |
