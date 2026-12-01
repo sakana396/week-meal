@@ -43,6 +43,18 @@ test("TC-FR-RCP-04-03 言い換えた行の元表記を確認して登録する"
   await expect(itemRow(page, "ミニトマト")).toHaveCount(1);
 });
 
+test("TC-FR-RCP-04-07 拡充した言い換えと未採用候補を画面で区別する", async ({
+  page,
+}) => {
+  await page.goto("#/receipt");
+  await paste(page, "カボチャ,1\nダイコン,1\nトリムネ,1");
+  const rows = page.locator(".receipt-review-row");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText("レシートの表記: カボチャ");
+  await expect(rows.nth(1)).toContainText("レシートの表記: ダイコン");
+  await expect(page.getByText("トリムネ,1", { exact: true })).toBeVisible();
+});
+
 test("TC-FR-ING-06-23 分けた食材にパック単位の目安を示す", async ({ page }) => {
   await page.goto("#/register");
   await registerFood(page, "ミニトマト");

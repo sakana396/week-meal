@@ -286,6 +286,57 @@ describe("レシート読み取り（DES-RCP-03）", () => {
       expect(JSON.stringify(catalogWithAlias)).toBe(snapshot);
     },
   );
+  it.each(Object.entries(receiptAliases))(
+    "TC-FR-RCP-04-07 採用した %s は %s に一段だけ当たり元表記を残す",
+    (alias, target) => {
+      const result = parseReceiptText(`${alias},1`, {
+        foods: [{ displayName: target, foodId: target }],
+        manualFoods: [],
+        aliases: receiptAliases,
+      });
+      expect(result.unmatched).toEqual([]);
+      expect(result.candidates).toMatchObject([
+        { displayName: target, foodId: target, aliasFrom: alias },
+      ]);
+    },
+  );
+  it.each([
+    ["カキ", "柿"],
+    ["ナシ", "なし"],
+    ["トリムネ", "鶏肉"],
+    ["青ねぎ", "ねぎ"],
+    ["ホタテ", "ほたてがい"],
+  ])("TC-FR-RCP-04-07 未採用の %s は %s に当てない", (alias, target) => {
+    const result = parseReceiptText(`${alias},1`, {
+      foods: [{ displayName: target, foodId: target }],
+      manualFoods: [],
+      aliases: receiptAliases,
+    });
+    expect(result.candidates).toEqual([]);
+    expect(result.unmatched).toEqual([{ line: 1, text: `${alias},1` }]);
+  });
+  it.each([
+    ["カボチャ", "かぼちゃ"],
+    ["カボチャ", "カボチャ"],
+  ])("TC-FR-RCP-04-07 %s の直接一致を優先する: %s", (alias, directName) => {
+    const result = parseReceiptText(`${alias},1`, {
+      foods: [{ displayName: directName, foodId: directName }],
+      manualFoods: [],
+      aliases: receiptAliases,
+    });
+    expect(result.candidates[0].aliasFrom).toBe(
+      alias === directName ? undefined : alias,
+    );
+  });
+  it("TC-FR-RCP-04-07 手入力食品の直接一致を表より優先する", () => {
+    const result = parseReceiptText("カボチャ,1", {
+      foods: [{ displayName: "かぼちゃ", foodId: "base" }],
+      manualFoods: [{ displayName: "カボチャ", foodId: "manual" }],
+      aliases: receiptAliases,
+    });
+    expect(result.candidates[0]).toMatchObject({ foodId: "manual" });
+    expect(result.candidates[0].aliasFrom).toBeUndefined();
+  });
   it.each([
     ["生椎茸,1", "しいたけ", "生椎茸"],
     ["プチトマト,1", "ミニトマト", "プチトマト"],
