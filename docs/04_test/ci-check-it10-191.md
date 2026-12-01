@@ -24,7 +24,7 @@ IT10 の実装 Issue A〜D の PR ごとに、マージコミットの SHA と�
 
 ## 配信の記録
 
-`gh api repos/sakana396/week-meal/deployments` で、環境 `github-pages` の配信を確かめた（18:40 JST ごろ）。最新の配信（id 8191242419）は `7d3d7ba` を対象とし、状態は 18:17 JST に success。その前の `2a29185`・`58a5956`・`9433a42` の配信は、上の各 run の deploy に対応する。
+`gh api repos/sakana396/week-meal/deployments` で、環境 `github-pages` の配信を確かめた（18:21 JST ごろ。コミット 344c6eb の作成の直前）。最新の配信（id 8191242419）は `7d3d7ba` を対象とし、状態は 18:17 JST に success。その前の `2a29185`・`58a5956`・`9433a42` の配信は、上の各 run の deploy に対応する。
 
 ## 検査記録の整理
 
