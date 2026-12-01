@@ -56,3 +56,28 @@
 - 備考（マージ前にメインが行うこと）: 本ブランチは main の #193（Issue #189）を取り込んでいない。`git merge-tree` で確かめると、`docs/traceability.md` が衝突し、`docs/04_test/test-spec-it10.md` は自動で結合できる。README の「v0.3（#187・#188・#189 を反映）」は、本ブランチ単体ではまだ正しくない。本ブランチのテスト仕様書には、#189 の最終の行（「Issue #189 の試料と結果」の節など）がないため。main を取り込んだ後に正しくなる。取り込みの際は、トレーサビリティの #187 と #189 の両方の行を残すこと。また、`gh pr diff 194` に #187 の変更だけがあることを確かめること。衝突の解消が両方の行を残すだけなら、再レビューは不要と判断する。
 - E2E は指示に従い今回は実行していない（1 回目の再レビューで `231368c` の 6 件成功を確認済みで、c09fffc は文書だけの変更）。`npx prettier --check` で変更した文書の書式を確かめた。
 
+
+### 再レビュー（3 回目）
+
+- 対象: main の取り込み `9daf2c0`、CI の失敗への修正コミット `391847f49d6276d7be1091f7edb185d9cc2977f2`（`e2e/offscreen-check.spec.ts` のみ）
+- 日付: 2026-12-01
+- レビュアー: Claude Code のサブエージェント（Opus。初回と同じ）
+- 結果: 承認。新しい要修正の指摘はない。
+- 背景: PR の CI（run 46601771242）で、mobile の TC-NFR-06-06 が 1 回失敗した。画面内へ寄せた直後の行が `skipped: true` と判定された。
+- 修正が期待値を弱めていないか:
+  - 追加したのは、`scrollIntoViewIfNeeded()` の後に 2 フレーム待つ処理と、`expect.poll` で `firstElementChild.checkVisibility({ contentVisibilityAuto: true })` が真になるまで待つ処理である。待つ対象は 1・51 行目（画面内へ寄せる行）だけ。
+  - `expect.poll` は条件が満たされなければ既定の時間（Playwright の expect の既定 5 秒。設定での変更はない）で失敗する。`?? false` により、子要素がないときも失敗する。このため、画面内の行が描画されないままになる退行は、この待ちの段階で失敗として検出される。
+  - その後の `inViewport: true`・`skipped: false` の検査（`expect(before.skipped).toBe(false)` など）も、変えずに残っている。
+  - 画面外の行（50・100 行目）の `inViewport: false`・`skipped: true` の検査と、ARIA・axe の検査は変わっていない。
+  - `content-visibility: auto` の描画の判定は、スクロール後のレンダリングの機会に更新される。描画の反映を待つのは仕様に沿った待ちであり、期待値を緩めたものではないと判断した。
+  - 限界: 5 秒以内に遅れて描画される場合は通る。描画までの遅れ（知覚上の跳ね）はこのテストの対象外で、検査記録でも未確認としている。
+- main の取り込み:
+  - `git diff origin/main...HEAD` は #187 の変更（検査記録、test-spec、README、REV-097、traceability の 1 行、E2E）だけで、#189 の変更を含まない。
+  - `docs/traceability.md` には #187 と #189 の行が両方ある。
+  - README の「v0.3（#187・#188・#189 を反映）」は、取り込み後の test-spec と合う。
+- 推奨（マージを止めない）: CI で 1 回失敗したことと、その原因・直し方を、検査記録 `offscreen-check-it10-187.md` の「前回の失敗と切り分け」に追記するとよい（QA-09 の失敗の記録として）。
+- 本レビューの実行:
+  - ポート 4173 の空きを確かめ、`391847f` で `npm run build` 後に `npx playwright test e2e/offscreen-check.spec.ts --workers=1` を 1 回実行し、6 件成功（1.1m、スキップ 0）。
+  - `aria-it10.json` の「開く前」は両画面幅とも 1 行目 `inViewport: true`・`skipped: false`、50 行目 `false`・`true`、51 行目 `true`・`false`、100 行目 `false`・`true`。
+  - `npm run typecheck`、`npm run lint`、`npm run format:check` は成功した。
+  - レビュー時点で、新しい CI の run 46602864435 は実行中で、結果は確認していない。
