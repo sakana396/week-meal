@@ -9,7 +9,7 @@
 | 設計 | データ設計 | [data-design.md](data-design.md) | 現行 |
 | 参考 | スーパーの売場分類の参考資料 | [references/supermarket-shelves.md](references/supermarket-shelves.md) | 現行 |
 | 要求 | 要求仕様書 (SRS) | [02_requirements/srs.md](02_requirements/srs.md) | v0.12（IT10 の NFR-03 の変更文は本人が読まずに承認。E-168） |
-| 計画 | プロジェクト計画書 | [00_plan/project-plan.md](00_plan/project-plan.md) | v0.17（M11 完了。書き起こした文は本人が読まずに承認。E-168） |
+| 計画 | プロジェクト計画書 | [00_plan/project-plan.md](00_plan/project-plan.md) | v0.18（M12 を追加。IT11 の書き起こした文は本人がまだ確かめていない） |
 | 計画 | 反復の進め方（エージェント向けの手順、PLAN-002） | [00_plan/iteration-workflow.md](00_plan/iteration-workflow.md) | v0.1 |
 | 反復 | 反復 1 振り返り | [iterations/it01/retrospective.md](iterations/it01/retrospective.md) | 1.0 確定 |
 | 反復 | 反復 2 振り返り | [iterations/it02/retrospective.md](iterations/it02/retrospective.md) | 0.2 案（本人の記入待ち） |
@@ -36,6 +36,7 @@
 | 反復 | 反復 8（貼り付けと食材一覧の改善）計画書 | [iterations/it08/plan.md](iterations/it08/plan.md) | v0.1（IT08 完了。E-154） |
 | 反復 | 反復 9（性能の再計測と食材行・貼り付けの仕上げ）計画書 | [iterations/it09/plan.md](iterations/it09/plan.md) | v0.1（IT09 完了、書き起こした文は本人が読まずに承認。E-160） |
 | 反復 | 反復 10（技術的な未確認の解消と日付変更・言い換えの改善）計画書 | [iterations/it10/plan.md](iterations/it10/plan.md) | v0.2（IT10 完了。書き起こした文は本人が読まずに承認。E-168） |
+| 反復 | 反復 11（使いやすさの改善と公開版での試用・実地検証）計画書 | [iterations/it11/plan.md](iterations/it11/plan.md) | v0.1 下書き（E-169〜E-173。書き起こした文は本人がまだ確かめていない） |
 | 反復 | 反復 10 振り返り | [iterations/it10/retrospective.md](iterations/it10/retrospective.md) | v0.1 下書き（E-166〜E-168 を反映。M11 完了） |
 | 反復 | 反復 9 振り返り | [iterations/it09/retrospective.md](iterations/it09/retrospective.md) | v0.1（E-155〜E-160 を反映。M10 完了） |
 | 反復 | 反復 8 振り返り | [iterations/it08/retrospective.md](iterations/it08/retrospective.md) | v0.1（E-150〜E-154 を反映。M9 完了） |
