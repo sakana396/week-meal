@@ -1,5 +1,5 @@
-/** 貼り付け時の完全一致の言い換え表（DES-RCP-06、DES-RCP-12）。
- * 各キーの採否と根拠: docs/04_test/receipt-alias-candidates-it10-189.md
+/** 貼り付け時の完全一致の言い換え表（DES-RCP-06、DES-RCP-12、DES-RCP-13）。
+ * 各キーの採否と根拠: docs/04_test/receipt-alias-candidates-it10-189.md、receipt-alias-candidates-it11-206.md
  */
 export const receiptAliases: Record<string, string> = {
   // E-102 の利用例。
@@ -174,4 +174,8 @@ export const receiptAliases: Record<string, string> = {
   柑橘: "かんきつ",
   帆立貝: "ほたてがい",
   玉蜀黍: "とうもろこし",
+  // IT11 #206 の採用候補。根拠・衝突の照合は採否記録を参照（DES-RCP-13）。
+  エノキ: "えのきたけ",
+  ホタテ: "ほたてがい",
+  ゴーヤ: "にがうり",
 };
