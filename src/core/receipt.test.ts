@@ -305,14 +305,11 @@ describe("レシート読み取り（DES-RCP-03）", () => {
     ["ナシ", "なし"],
     ["トリムネ", "鶏肉"],
     ["青ねぎ", "ねぎ"],
-    ["ホタテ", "ほたてがい"],
     ["薩摩芋", "さつまいも"],
     ["馬鈴薯", "じゃがいも"],
     ["山芋", "やまのいも"],
     ["パンプキン", "かぼちゃ"],
-    ["ゴーヤ", "にがうり"],
     ["ホウレン草", "ほうれんそう"],
-    ["エノキ", "えのきたけ"],
     ["ぶなしめじ", "しめじ"],
     ["万能ねぎ", "ねぎ"],
     ["豚ばら", "豚肉"],
@@ -326,6 +323,39 @@ describe("レシート読み取り（DES-RCP-03）", () => {
     });
     expect(result.candidates).toEqual([]);
     expect(result.unmatched).toEqual([{ line: 1, text: `${alias},1` }]);
+  });
+  it.each([
+    ["エノキ", "えのきたけ"],
+    ["ホタテ", "ほたてがい"],
+    ["ゴーヤ", "にがうり"],
+  ])("TC-FR-RCP-04-09 %s は %s に一段で当たり元表記を保つ", (alias, target) => {
+    const result = parseReceiptText(`${alias},1`, {
+      foods: [{ displayName: target, foodId: target }],
+      manualFoods: [],
+      aliases: receiptAliases,
+    });
+    expect(result.unmatched).toEqual([]);
+    expect(result.candidates).toMatchObject([
+      { displayName: target, foodId: target, aliasFrom: alias },
+    ]);
+  });
+  it.each([
+    ["エノキ", "えのきたけ"],
+    ["ホタテ", "ほたてがい"],
+    ["ゴーヤ", "にがうり"],
+  ])("TC-FR-RCP-04-09 %s の直接一致を言い換えより優先する", (alias, target) => {
+    const result = parseReceiptText(`${alias},1`, {
+      foods: [
+        { displayName: target, foodId: "base" },
+        { displayName: alias, foodId: "direct" },
+      ],
+      manualFoods: [],
+      aliases: receiptAliases,
+    });
+    expect(result.candidates).toMatchObject([
+      { displayName: alias, foodId: "direct" },
+    ]);
+    expect(result.candidates[0].aliasFrom).toBeUndefined();
   });
   it.each([
     ["カボチャ", "かぼちゃ"],

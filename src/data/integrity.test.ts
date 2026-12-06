@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import aliasAuditText from "../../docs/04_test/receipt-alias-candidates-it10-189.md?raw";
+import aliasAuditIt11Text from "../../docs/04_test/receipt-alias-candidates-it11-206.md?raw";
 import selection from "../../scripts/food-selection.json";
 import {
   groupFoods,
@@ -29,6 +30,11 @@ const groupNames = new Set(groupFoods(foods).map((group) => group.name));
 const registrableNames = groupFoods(foods.filter(isRegistrable)).map((group) =>
   group.name.normalize("NFKC"),
 );
+const it11Aliases = [
+  ["エノキ", "えのきたけ"],
+  ["ホタテ", "ほたてがい"],
+  ["ゴーヤ", "にがうり"],
+] as const;
 
 describe("言い換え候補の整合性（DES-RCP-12）", () => {
   const audit = aliasAuditText.normalize("NFKC");
@@ -62,21 +68,26 @@ describe("言い換え候補の整合性（DES-RCP-12）", () => {
     );
   });
 
-  it.each(Object.entries(receiptAliases))(
-    "TC-FR-RCP-04-05 採用キー %s の根拠と参照先を記録した",
-    (alias, name) => {
-      const row = audit
-        .split("\n")
-        .find((line) => line.includes(`| ${alias} | ${name} |`));
-      expect(row, alias).toContain("| 採用。");
-      expect(row?.split("|").at(-2)?.trim(), alias).toBeTruthy();
-    },
-  );
+  it.each(
+    Object.entries(receiptAliases).filter(
+      ([alias]) => !it11Aliases.some(([candidate]) => candidate === alias),
+    ),
+  )("TC-FR-RCP-04-05 採用キー %s の根拠と参照先を記録した", (alias, name) => {
+    const row = audit
+      .split("\n")
+      .find((line) => line.includes(`| ${alias} | ${name} |`));
+    expect(row, alias).toContain("| 採用。");
+    expect(row?.split("|").at(-2)?.trim(), alias).toBeTruthy();
+  });
 
   it("TC-FR-RCP-04-05 採用行は表のキーと同数である", () => {
     expect(
       audit.split("\n").filter((line) => line.includes("| 採用。")).length,
-    ).toBe(Object.keys(receiptAliases).length);
+    ).toBe(
+      Object.keys(receiptAliases).filter(
+        (alias) => !it11Aliases.some(([candidate]) => candidate === alias),
+      ).length,
+    );
   });
 
   it("TC-FR-RCP-04-06 全キーの正規化と参照先に衝突がない", () => {
@@ -94,6 +105,44 @@ describe("言い換え候補の整合性（DES-RCP-12）", () => {
       expect(registrableNames).toContain(target);
       normalizedAliases.set(key, target);
       nfkcAliases.add(nfkc);
+    }
+  });
+});
+
+describe("IT11 言い換え候補の採否と衝突（DES-RCP-13）", () => {
+  it.each(it11Aliases)(
+    "TC-FR-RCP-04-08 %s から %s への根拠と採否を記録した",
+    (alias, target) => {
+      expect(receiptAliases[alias]).toBe(target);
+      const row = aliasAuditIt11Text
+        .split("\n")
+        .find((line) => line.startsWith(`| ${target} | ${alias} |`));
+      expect(row).toContain("| 採用。");
+      expect(row).toContain("https://");
+    },
+  );
+
+  it("TC-FR-RCP-04-08 3 候補の正規化後のキーは登録名・既存キー・候補間で衝突しない", () => {
+    const normalizedNames = new Set(
+      registrableNames.map((name) =>
+        normalizeSearchText(name.normalize("NFKC")),
+      ),
+    );
+    const previousKeys = new Set(
+      Object.keys(receiptAliases)
+        .filter(
+          (alias) => !it11Aliases.some(([candidate]) => candidate === alias),
+        )
+        .map((alias) => normalizeSearchText(alias.normalize("NFKC"))),
+    );
+    const candidateKeys = new Set<string>();
+    for (const [alias, target] of it11Aliases) {
+      const key = normalizeSearchText(alias.normalize("NFKC"));
+      expect(registrableNames).toContain(target);
+      expect(normalizedNames.has(key), alias).toBe(false);
+      expect(previousKeys.has(key), alias).toBe(false);
+      expect(candidateKeys.has(key), alias).toBe(false);
+      candidateKeys.add(key);
     }
   });
 });

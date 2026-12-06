@@ -55,6 +55,22 @@ test("TC-FR-RCP-04-07 拡充した言い換えと未採用候補を画面で区�
   await expect(page.getByText("トリムネ,1", { exact: true })).toBeVisible();
 });
 
+test("TC-FR-RCP-04-09 3 つの言い換えを元表記とともに確認して登録する", async ({
+  page,
+}) => {
+  await page.goto("#/receipt");
+  await paste(page, "エノキ,1\nホタテ,1\nゴーヤ,1");
+  const rows = page.locator(".receipt-review-row");
+  await expect(rows).toHaveCount(3);
+  for (const [index, alias] of ["エノキ", "ホタテ", "ゴーヤ"].entries()) {
+    await expect(rows.nth(index)).toContainText(`レシートの表記: ${alias}`);
+  }
+  await page.getByRole("button", { name: "3 件を登録" }).click();
+  for (const name of ["えのきたけ", "ほたてがい", "にがうり"]) {
+    await expect(itemRow(page, name)).toHaveCount(1);
+  }
+});
+
 test("TC-FR-ING-06-23 分けた食材にパック単位の目安を示す", async ({ page }) => {
   await page.goto("#/register");
   await registerFood(page, "ミニトマト");
