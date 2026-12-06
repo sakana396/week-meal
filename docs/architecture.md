@@ -5,11 +5,11 @@
 
 ## アーキテクチャ
 
-実線は実行時の参照・呼び出し、点線は食品データの生成または配信の経路を表す。`src/ui/` が React とブラウザ API の境界を持ち、`src/core/` は純粋な処理、`src/data/` は静的定義を持つ。保存先はブラウザの localStorage である。食品データの生成と Pages への配信はブラウザでの実行とは別の経路である。
+実線は実行時の参照・呼び出しを表す。`src/types.ts` への「型のみ」と記した点線は、実行時には残らない型への依存を表す。生成・ビルド・配信の点線は、ブラウザでの実行とは別の経路を表す。`src/ui/` が React とブラウザ API の境界を持ち、`src/core/` は純粋な処理、`src/data/` は静的定義を持つ。保存先はブラウザの localStorage である。
 
 ```mermaid
 flowchart LR
-  subgraph runtime[ブラウザでの実行]
+  subgraph runtime[アプリの構成・依存]
     UI["src/ui/ React 画面"]
     Core["src/core/ 純粋な処理"]
     Data["src/data/ 静的定義"]
@@ -18,10 +18,10 @@ flowchart LR
     Local["localStorage"]
     UI --> Core
     UI --> Data
-    UI --> Types
+    UI -.->|型のみ| Types
     Core --> Data
-    Core --> Types
-    Data --> Types
+    Core -.->|型のみ| Types
+    Data -.->|型のみ| Types
     UI --> Storage --> Local
   end
   subgraph delivery[生成・ビルド・配信]
@@ -45,7 +45,7 @@ flowchart LR
 
 ## データの流れ
 
-実線は登録から判定表示まで、点線はレシート貼り付けの入口、保存は右側の別経路を表す。キャッシュに結果がある場合は分析を呼び直さない。判定に使える行が足りない場合やエネルギーが 0 の場合、`analyzeBasket` は途中で `insufficient` を返す。
+実線は登録から判定表示まで、点線はレシート貼り付けの入口、保存は右側の別経路を表す。キャッシュに結果がある場合は分析を呼び直さない。判定に使える行が足りない場合や主食を加える前のエネルギーが 0 以下の場合、`analyzeBasket` は途中で `insufficient` を返す。
 
 ```mermaid
 flowchart TD
@@ -72,7 +72,7 @@ flowchart TD
   Ratios --> Judge["judgeBalance"]
   Judge --> Result
   Filter -->|品目不足| Result
-  Before -->|エネルギー 0| Result
+  Before -->|エネルギー 0 以下| Result
   Result --> App["App.tsx"] --> Home["HomeScreen の BalancePanel"]
   State --> Save["App.tsx → saveAppState"] --> Local["localStorage"]
 ```
@@ -94,8 +94,8 @@ flowchart LR
   Home -->|履歴| History["#/history 履歴"]
   Home -->|新しい買い物を作成| HistoryDetail["#/history/:id 買い物詳細"]
   Register -->|レシートから登録| Receipt["#/receipt レシート"]
-  Register -->|戻る: 最新はホーム、過去は詳細| Home
-  Register -->|過去の買い物へ戻る| HistoryDetail
+  Register -->|最新の買い物から戻る| Home
+  Register -->|過去の買い物から戻る| HistoryDetail
   Receipt -->|登録画面へ戻る| Register
   Receipt -->|一括登録後: 最新| Home
   Receipt -->|一括登録後: 過去| HistoryDetail

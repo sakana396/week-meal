@@ -207,3 +207,9 @@
 | FR-RCP-04、QA-09 | #189 | DES-RCP-12 | TC-FR-RCP-04-05〜07 | src/data/receiptAliases.ts, src/data/integrity.test.ts, src/core/receipt.test.ts, e2e/receipt.spec.ts, docs/04_test/receipt-alias-candidates-it10-189.md | 実装済み。登録可能な表示名 188 件を起点に採否を記録し、採用キーの参照先・正規化・直接一致・未一致を単体テストで確認。メイン（Claude Code）は REV-096 の指摘前の初版 worktree で `npx playwright test e2e/receipt.spec.ts --workers=1` を実行し 28 件成功（2026-12-01 16:13 JST ごろ）。レビュアーは実行記録を独立に確認していない。修正（`f01f519`）後、メインはポートが使用中でローカル E2E を再実行できず、そのまま進めた。PR #193 の CI の全件 E2E（run 46599194477）とマージ後の main の push の CI の e2e（run 46601562097）は成功。全行について本人が「このままでよい」と回答（E-166）。実際に全行を読んだかは未確認 |
 | NFR-03 | #190 | DES-PER-09 | TC-NFR-03-09 | e2e/performance.spec.ts（環境変数 PERF_OPERATIONS で操作を絞る）, docs/04_test/performance-measurement-it10.md | 計測済み。基点 `2a29185`（未コミット差分は e2e のみ、アプリの変更なし）で別履歴 100 件の 3 組の最大が 82・77.4・80 ms と 100 ms 以下。0 件 1 組も 78 ms。主因は日付変更で別の買い物の 100 行を描画する約 37〜47 ms（コードからの判断）。電源条件は計測中は未確認、計器の有無・入れ替わりの有無の比較は未実施、CPU 4 倍は模擬 |
 | QA-01 | #191 | DES-DEV-06 | TC-QA-01-04 | docs/04_test/ci-check-it10-191.md | 照合済み。#192〜#195 のマージコミットの main の push の run（46598258300、46601562097、46606429883、46612972419）で check・e2e・deploy が成功。公開 URL は 200。配信物の版の照合と公開 URL での操作は未確認 |
+
+## 反復 11（IT11）
+
+| 要求・成果物 | Issue | 設計 | テストケース | 実装 | 状態 |
+|---|---|---|---|---|---|
+| IT11-PLAN 1・3.1 章の文書成果物（SRS の要求なし） | #205 | DES-DEV-07 | TC-IT11-DOC-01 | docs/architecture.md | 3 種の図を作成。REV-105 の指摘を修正し、再レビュー待ち |
