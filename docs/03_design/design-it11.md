@@ -1,7 +1,7 @@
 # 設計書（反復 11）: 使いやすさの改善と公開版での試用・実地検証
 
 - 文書 ID: DES-IT11
-- 版: 0.1（下書き。Figma の案と本人の担当・評価方法は未確定）
+- 版: 0.2（下書き。Figma の案と本人の担当・評価方法は未確定）
 - 作成日: 2026-12-07
 - 対象: [IT11-PLAN v0.2](../iterations/it11/plan.md)、[SRS-001](../02_requirements/srs.md)
 - 根拠: [E-167・E-169〜E-182](../01_concept/elicitation-notes.md)、[改善候補](ui-candidates-it11.md)、[DES-IT10](design-it10.md)
@@ -32,7 +32,7 @@ Figma の案は、メイン（Claude Code）が 2026-12-06 に Figma の MCP で
 | 1 登録の単位 | 補足の「タップして登録」を「押すと 1 パック登録」のような文に置き換える | 食材名の右に「＋1 パック」のバッジを置き、補足を消す |
 | 3 ホームで判定を先に | 判定と補う候補を「食材を登録」の直後に移す（並べ替えのみ） | 判定 → 補う候補 → 食材を登録 → 登録した食材 の順にし、買い物の操作（日付・保存・新しい買い物・履歴）を「この買い物」のカードにまとめて最後に置く |
 
-Figma の案の単位は、豚肉＝1 パック・鶏卵＝1 個・にんじん＝1 本がアプリで登録したときの表示に合わせた例で、牛肉・鶏肉の「1 パック」は確かめていない仮の値である。実装では下記のデータ規則で単位を出す。
+Figma の案の単位は、豚肉＝1 パック・鶏卵＝1 個・にんじん＝1 本に加え、牛肉＝1 パックも `src/data/unitWeights.ts` の定義と一致する。鶏肉は同データで「枚」と定義されており、Figma の「1 パック」は実データと異なる画面例である。メインが Figma の鶏肉の例を「1 枚」に直し、本人が案を選ぶ前に表示を照合する。牛肉の「パック」という単位は定義済みだが、1 パックの購入時重量 200 g は `source` に「概算（一般的な市販品の重さ。本人が確認、REV-010）」と記録された目安であり、実測値ではない。鶏肉の 1 枚の購入時重量 300 g も同じ出典・精度の概算である。実装では下記のデータ規則で単位を出し、重量を表示する案を選ぶ場合は概算と明示する。
 
 | ID | 対象と設計上の共通条件 | 本人とエージェントの作業の分け方（確定前） |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ H-17 は言い換えに当たった行、元の表記、「登録しない物」
 | 図 | 描く内容と照合箇所 |
 | --- | --- |
 | アーキテクチャ図 | `src/ui/`（React・ブラウザ境界）から `src/core/`（純粋な処理）・`src/data/`（静的定義）への依存と、`src/core/` から `src/data/`・`src/types.ts`、`src/data/` から `src/types.ts` への依存の向き。`src/ui/storage.ts` と localStorage、`scripts/` のデータ生成と `src/data/foods.json`、Vite のビルドと GitHub Pages の配信を、実行時と生成・配信時に分ける。DES-PKG-01〜05、`src/ui/App.tsx`、`src/ui/storage.ts`、`scripts/`、`.github/workflows/` と照合する |
-| データの流れの図 | 登録画面の代表食品選択・`basketSessionReducer`/`basketReducer` → `toRegisteredItems` → `unitWeightFor`・`edibleGrams` → `sumNutrients`・`analyzeBasket` → `judgeBalance` → `BalancePanel` と保存を示す。別経路としてレシートの貼り付け → `parseReceiptText`（登録名・手入力名の直接一致、言い換え）→ 確認・選択 → 一括登録を示す。`src/core/` と `src/ui/screens/` の呼び出し・状態の受け渡しを照合する |
+| データの流れの図 | 登録画面の代表食品選択・`basketSessionReducer`/`basketReducer` で状態を更新し、`App.tsx` が `latestShopping` と状態を `createShoppingAnalysisCache().analyze` に渡す。キャッシュに結果があれば再利用し、なければ `shoppingAnalysisCache.ts` から `analyzeShopping` を呼ぶ。`analyzeShopping` は `toRegisteredItems` で対象の買い物を分析用の行に変換し、その結果を `analyzeBasket` に渡す。`analyzeBasket` の内部では対象行を絞り、判定可能な場合に各行の `unitWeightFor` → `edibleGrams` で量を換算し、`sumNutrients` で主食を加える前のエネルギーを求め、必要なら主食を加えて `sumNutrients` で合計し、割合・基準値を求めて `judgeBalance` を呼ぶ。分析結果は `App.tsx` から `HomeScreen` の `BalancePanel` に渡す。状態の保存は分析とは別に `App.tsx` から `saveAppState` へ流れる。別経路としてレシートの貼り付け → `parseReceiptText`（登録名・手入力名の直接一致、言い換え）→ 確認・選択 → 一括登録を示す。`src/ui/App.tsx`、`src/ui/shoppingAnalysisCache.ts`、`src/core/shoppingAnalysis.ts`、`src/core/basket.ts`、`src/core/analyze.ts`、`src/ui/screens/` の呼び出し・状態の受け渡しを照合する |
 | 画面遷移図 | `src/ui/route.ts` の実際のハッシュ経路 `#/`、`#/register`、`#/receipt`、`#/balance`、`#/settings`、`#/foods`、`#/history`、`#/history/:id` と、`?shopping=<id>` が付く登録・レシート・詳細の対象を示す。`Navigation`、各画面の `navigate`、`App.tsx` の自動転送・未知の買い物への対応と照合する。画面内の開閉を別画面として描かない |
 
 作成者とは別のエージェントが、図の各矢印・境界・経路を該当コードと照合し、相違の箇所と修正をレビュー記録へ残す。図の正確さを H-30 の検証結果として記し、相違があれば修正後に再レビューする。
@@ -117,3 +117,4 @@ A と B は独立に進められる。C〜E の順序は固定しないが、共
 | 版 | 日付 | 内容 |
 | --- | --- | --- |
 | 0.1 | 2026-12-07 | IT11 の設計下書き。UI の最終案・分担・評価方法は回答待ち |
+| 0.2 | 2026-12-07 | REV-103 の指摘 1・2 に対応し、Figma の単位例と現行データの相違、分析処理の実際の呼び出し順を明記 |
