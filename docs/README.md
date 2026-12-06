@@ -7,6 +7,7 @@
 | 企画 | 要求抽出記録（ヒアリング） | [01_concept/elicitation-notes.md](01_concept/elicitation-notes.md) | 追記中 |
 | 企画 | 企画書 | [01_concept/concept.md](01_concept/concept.md) | ドラフト |
 | 設計 | データ設計 | [data-design.md](data-design.md) | 現行 |
+| 設計 | 開発者向けの構成・データの流れ・画面遷移図（DES-DEV-07） | [architecture.md](architecture.md) | IT11 の文書成果物 |
 | 参考 | スーパーの売場分類の参考資料 | [references/supermarket-shelves.md](references/supermarket-shelves.md) | 現行 |
 | 要求 | 要求仕様書 (SRS) | [02_requirements/srs.md](02_requirements/srs.md) | v0.12（IT10 の NFR-03 の変更文は本人が読まずに承認。E-168） |
 | 計画 | プロジェクト計画書 | [00_plan/project-plan.md](00_plan/project-plan.md) | v0.19（M12 に図を追加。IT11 の書き起こした文は本人がまだ確かめていない） |
