@@ -51,6 +51,7 @@
 | 設計 | 設計書（反復 8）: 貼り付けと食材一覧の改善 | [03_design/design-it08.md](03_design/design-it08.md) | v0.5 下書き |
 | 設計 | 設計書（反復 9）: 性能の再計測と食材行・貼り付けの仕上げ | [03_design/design-it09.md](03_design/design-it09.md) | v0.1 下書き |
 | 設計 | 設計書（反復 10）: 技術的な未確認の解消と日付変更・言い換えの改善 | [03_design/design-it10.md](03_design/design-it10.md) | v0.1 下書き |
+| 設計 | 設計書（反復 11）: 使いやすさの改善と公開版での試用・実地検証 | [03_design/design-it11.md](03_design/design-it11.md) | v0.1 下書き（UI の最終案は本人の回答待ち） |
 | 設計 | レシートの貼り付けの方式 ADR | [adr/0006-receipt-paste.md](adr/0006-receipt-paste.md) | 設計案（2026-11-03 に言い換えの表を追記） |
 | 試験 | テスト仕様書（反復 2） | [04_test/test-spec-it02.md](04_test/test-spec-it02.md) | 追記中 |
 | 試験 | テスト仕様書（反復 3） | [04_test/test-spec-it03.md](04_test/test-spec-it03.md) | 骨組み |
@@ -61,6 +62,7 @@
 | 試験 | テスト仕様書（反復 8） | [04_test/test-spec-it08.md](04_test/test-spec-it08.md) | v0.6 骨組み |
 | 試験 | テスト仕様書（反復 9） | [04_test/test-spec-it09.md](04_test/test-spec-it09.md) | v0.6（#177 の計測を反映） |
 | 試験 | テスト仕様書（反復 10） | [04_test/test-spec-it10.md](04_test/test-spec-it10.md) | v0.5（#187〜#191 を反映） |
+| 試験 | テスト仕様書（反復 11） | [04_test/test-spec-it11.md](04_test/test-spec-it11.md) | v0.1 骨組み |
 | 試験 | IT10 core 網羅率の検査記録（#188） | [04_test/coverage-check-it10-188.md](04_test/coverage-check-it10-188.md) | 検査済み（TC-NFR-09-01） |
 | 試験 | IT10 画面外の行の自動検査記録（#187） | [04_test/offscreen-check-it10-187.md](04_test/offscreen-check-it10-187.md) | REV-097 対応後の E2E 6 件成功。実際の検索バー・読み上げ・知覚上の跳ねは未確認 |
 | 試験 | IT10 言い換えの表の候補の採否記録（#189） | [04_test/receipt-alias-candidates-it10-189.md](04_test/receipt-alias-candidates-it10-189.md) | 記録（全 166 行は本人が「このままでよい」と回答。E-166。査閲結果は IT10-RETRO） |
