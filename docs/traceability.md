@@ -212,4 +212,4 @@
 
 | 要求 | Issue | 設計 | テストケース | 実装 | 状態 |
 |---|---|---|---|---|---|
-| FR-RCP-04、QA-09 | #206 | DES-RCP-13 | TC-FR-RCP-04-08・09 | src/data/receiptAliases.ts, src/data/integrity.test.ts, src/core/receipt.test.ts, e2e/receipt.spec.ts, docs/04_test/receipt-alias-candidates-it11-206.md | 実装済み。3 候補の資料・採否・衝突と、直接一致・一段の言い換え・元表記を単体テストで確認。E2E は追加済み・未実行。採否は本人の査閲対象 |
+| FR-RCP-04、QA-09 | #206 | DES-RCP-13 | TC-FR-RCP-04-08・09 | src/data/receiptAliases.ts, src/data/integrity.test.ts, src/core/receipt.test.ts, e2e/receipt.spec.ts, docs/04_test/receipt-alias-candidates-it11-206.md | 実装済み。3 候補の資料・採否・衝突と、直接一致・一段の言い換え・元表記を単体テストで確認。E2E は追加済み。メイン（Claude Code）が e2e/receipt.spec.ts をローカルで実行し 30 件成功（2026-12-07。レビュアーは実行記録を独立には確かめていない）。採否は本人の査閲対象 |
